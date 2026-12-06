@@ -1,0 +1,20 @@
+layout:
+  - title
+  - __doc__
+
+title:
+  en_us: Batch Number
+  zh_cn: 批量编号
+
+tooltip:
+  en_us: >-
+    Number selected elements sequentially into a text instance
+    parameter, with validation and duplicate checks.
+  zh_cn: >-
+    为选中的构件按类别 / 标高 / ID 顺序批量写入编号,
+    写入前校验参数并检查与已有编号的冲突。
+
+long_tooltip: |-
+  支持预选或命令内点选; 编号 = 前缀 + 起始序号 (可补零)。
+  目标参数必须存在、可写且为文本类型; 计划编号若已被其他构件
+  占用会取消操作。全部写入在一个事务内完成, 失败自动回滚。

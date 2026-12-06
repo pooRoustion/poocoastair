@@ -1,0 +1,1 @@
+{"author":"glad","description":"楼梯族参数批量编辑面板: 在一个可编辑表格里同时管理项目中全部楼梯族类型的参数, 附带构件批量编号工具。","engine":{"full_frame":true},"name":"PooCoastAir","pyrevit":">=4.8","revit":">=2021","version":"0.3.1"}

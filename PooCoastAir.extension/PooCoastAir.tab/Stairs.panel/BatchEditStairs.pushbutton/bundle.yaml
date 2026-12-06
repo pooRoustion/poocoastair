@@ -1,0 +1,21 @@
+layout:
+  - title
+  - __doc__
+
+title:
+  en_us: Stair Params
+  zh_cn: 楼梯参数批量编辑
+
+tooltip:
+  en_us: >-
+    Edit parameters of all stair family types in the project in one
+    editable grid. Changes are staged and applied in a single
+    transaction.
+  zh_cn: >-
+    在一个可编辑表格里同时管理项目中全部楼梯族类型的参数,
+    修改先暂存, 点「应用」后在一个事务内统一写入。
+
+long_tooltip: |-
+  收集类别: 楼梯 / 梯段 / 平台 / 支撑 (按 Revit 版本自动跳过不存在的类别)。
+  长度参数按 mm 显示与输入; 只读参数与公式驱动参数锁定不可编辑。
+  支持搜索过滤、只看已修改、CSV 导出到 Excel 编辑后再导入回写。

@@ -1,0 +1,89 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="楼梯族参数批量编辑" Height="640" Width="1080"
+        MinHeight="420" MinWidth="760"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="Padding" Value="10,3"/>
+        </Style>
+        <Style x:Key="ChangedCell" TargetType="DataGridCell">
+            <Setter Property="Background" Value="#FFF3CD"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar: filter + view toggles -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,6" LastChildFill="True">
+            <TextBlock Text="搜索:" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <TextBox x:Name="search_box" Width="220" Margin="0,0,10,0"
+                     VerticalContentAlignment="Center"
+                     ToolTip="按类别 / 族 / 类型名 / 参数名过滤"/>
+            <ComboBox x:Name="category_filter" Width="140" Margin="0,0,10,0"
+                      VerticalContentAlignment="Center"/>
+            <CheckBox x:Name="only_changed" Content="只显示已修改"
+                      VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <Button x:Name="refresh_btn" Content="刷新" DockPanel.Dock="Right"/>
+            <Button x:Name="import_btn" Content="导入 CSV" DockPanel.Dock="Right"/>
+            <Button x:Name="export_btn" Content="导出 CSV" DockPanel.Dock="Right"/>
+            <TextBlock x:Name="summary_text" VerticalAlignment="Center"
+                       DockPanel.Dock="Right" Margin="0,0,8,0"
+                       Text="共 0 个类型"/>
+        </DockPanel>
+
+        <!-- Editable grid: one row per (family type, parameter) -->
+        <DataGrid x:Name="grid" Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False" CanUserDeleteRows="False"
+                  CanUserReorderColumns="True" CanUserSortColumns="True"
+                  GridLinesVisibility="Horizontal"
+                  AlternatingRowBackground="#F5F5F5"
+                  SelectionMode="Single" SelectionUnit="Cell">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="类别" Binding="{Binding Category}"
+                                    IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="族" Binding="{Binding Family}"
+                                    IsReadOnly="True" Width="150"/>
+                <DataGridTextColumn Header="类型" Binding="{Binding TypeName}"
+                                    IsReadOnly="True" Width="200"/>
+                <DataGridTextColumn Header="参数" Binding="{Binding Parameter}"
+                                    IsReadOnly="True" Width="180"/>
+                <!-- Value is the only editable column; locked rows get a
+                     grey background through the row style in code-behind. -->
+                <DataGridTextColumn Header="值" Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="120"/>
+                <DataGridTextColumn Header="单位" Binding="{Binding Unit}"
+                                    IsReadOnly="True" Width="50"/>
+                <DataGridTextColumn Header="原值" Binding="{Binding OriginalValue}"
+                                    IsReadOnly="True" Width="120"/>
+                <DataGridTextColumn Header="状态" Binding="{Binding State}"
+                                    IsReadOnly="True" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Warnings (comfort rule etc. - soft warnings never block apply) -->
+        <TextBox x:Name="warning_box" Grid.Row="2" Height="54" Margin="0,6,0,0"
+                 IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 Background="#FFF8E6"
+                 Text="提示: 长度按 mm 显示与输入; 灰色行为只读参数, 不能修改。"/>
+
+        <!-- Status + actions -->
+        <DockPanel Grid.Row="3" Margin="0,6,0,0" LastChildFill="True">
+            <TextBlock x:Name="status_text" VerticalAlignment="Center"
+                       Text="已修改 0 项"/>
+            <Button x:Name="apply_btn" Content="应用" DockPanel.Dock="Right"
+                    FontWeight="Bold" Padding="18,4"/>
+            <Button x:Name="reset_btn" Content="放弃修改" DockPanel.Dock="Right"/>
+            <Button x:Name="close_btn" Content="关闭" DockPanel.Dock="Right"/>
+        </DockPanel>
+    </Grid>
+</Window>
